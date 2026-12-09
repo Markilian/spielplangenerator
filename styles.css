@@ -1,0 +1,132 @@
+:root {
+  --blue: #2457a7;
+  --blue-dark: #193e77;
+  --green: #2f7d4a;
+  --red: #a33a32;
+  --border: #ccd4df;
+  --paper: #ffffff;
+  --background: #f3f6fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1d2733;
+  background: var(--background);
+}
+
+header {
+  padding: 24px;
+  color: white;
+  background: var(--blue-dark);
+}
+
+header h1 { margin: 0 0 6px; }
+header p { margin: 0; }
+
+nav {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+main { padding: 24px; max-width: 1100px; margin: auto; }
+
+.tab-button, button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  background: white;
+  cursor: pointer;
+}
+
+.tab-button.active, button.primary {
+  color: white;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.tab-panel { display: none; }
+.tab-panel.active {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+label { display: block; margin: 10px 0; }
+input, textarea, select {
+  display: block;
+  width: 100%;
+  min-height: 38px;
+  margin-top: 5px;
+  border: 1px solid #9daabc;
+  border-radius: 5px;
+  padding: 8px;
+  font: inherit;
+}
+textarea { min-height: 120px; }
+
+.card {
+  margin: 12px 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fafcff;
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.message {
+  margin: 12px 0;
+  padding: 10px;
+  border-left: 4px solid var(--blue);
+  background: #edf4ff;
+}
+.message.error { border-color: var(--red); background: #fff0ee; }
+.message.success { border-color: var(--green); background: #edf8f0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+}
+th { background: #eaf0f7; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 80px;
+  gap: 8px;
+  align-items: end;
+}
+
+.remove-button { background: #fff5f4; color: var(--red); }
+
+@media (max-width: 700px) {
+  nav, main { padding: 12px; }
+  nav { flex-wrap: wrap; }
+  .field-row { grid-template-columns: 1fr; }
+  table { font-size: 13px; }
+}
+
+@media print {
+  header, nav, .actions, #setup, #area, #teams, #messages { display: none !important; }
+  main { max-width: none; padding: 0; }
+  #schedule.tab-panel { display: block; border: none; }
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simple tournament and match schedule generator">
+  <title>Spielplangenerator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Spielplangenerator</h1>
+    <p>Create a simple tournament, generate matches, and export the plan.</p>
+  </header>
+
+  <nav aria-label="Main sections">
+    <button class="tab-button active" data-tab="setup">1. Setup</button>
+    <button class="tab-button" data-tab="area">2. Sport area</button>
+    <button class="tab-button" data-tab="teams">3. Teams</button>
+    <button class="tab-button" data-tab="schedule">4. Schedule</button>
+  </nav>
+
+  <main>
+    <section id="setup" class="tab-panel active">
+      <h2>Tournament setup</h2>
+      <label>Tournament name
+        <input id="tournamentName" value="My Tournament">
+      </label>
+      <div class="grid">
+        <label>Start date
+          <input id="startDate" type="date">
+        </label>
+        <label>End date
+          <input id="endDate" type="date">
+        </label>
+        <label>First match time
+          <input id="startTime" type="time" value="09:00">
+        </label>
+        <label>Last match time
+          <input id="endTime" type="time" value="18:00">
+        </label>
+        <label>Slot length (minutes)
+          <input id="slotLength" type="number" min="10" value="60">
+        </label>
+        <label>Break between matches (minutes)
+          <input id="breakLength" type="number" min="0" value="10">
+        </label>
+      </div>
+      <h3>Point rules</h3>
+      <div class="grid">
+        <label>Win points <input id="winPoints" type="number" value="2"></label>
+        <label>Draw points <input id="drawPoints" type="number" value="1"></label>
+        <label>Loss points <input id="lossPoints" type="number" value="0"></label>
+      </div>
+    </section>
+
+    <section id="area" class="tab-panel">
+      <h2>Sport area</h2>
+      <p>The smallest planning level is a playing field. Each field belongs to a building.</p>
+      <div id="buildings"></div>
+      <button id="addBuilding" type="button">Add building</button>
+    </section>
+
+    <section id="teams" class="tab-panel">
+      <h2>Age groups and teams</h2>
+      <p>Enter one team per line. Separate sports with commas.</p>
+      <div id="ageGroups"></div>
+      <button id="addAgeGroup" type="button">Add age group</button>
+    </section>
+
+    <section id="schedule" class="tab-panel">
+      <h2>Generate schedule</h2>
+      <div class="actions">
+        <button id="generateButton" class="primary" type="button">Generate round-robin schedule</button>
+        <button id="saveButton" type="button">Save</button>
+        <button id="loadButton" type="button">Load saved</button>
+        <button id="clearButton" type="button">Clear saved data</button>
+        <button id="printButton" type="button">Print / Save as PDF</button>
+      </div>
+      <div id="messages" role="status"></div>
+      <div id="scheduleOutput"></div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
