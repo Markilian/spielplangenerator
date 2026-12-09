@@ -1,5 +1,14 @@
 // Small, readable scheduling helpers. No external libraries are used.
 
+import {
+  BREAK_LENGTH_MAX,
+  BREAK_LENGTH_MIN,
+  MINUTES_PER_HOUR,
+  MIN_TEAMS_PER_AGE_GROUP,
+  SLOT_LENGTH_MAX,
+  SLOT_LENGTH_MIN
+} from './constants.js';
+
 export function createIdPrefix(text) {
   return String(text).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'item';
 }
@@ -46,12 +55,12 @@ export function dateList(startDate, endDate) {
 
 export function minutesFromTime(time) {
   const [hours, minutes] = time.split(':').map(Number);
-  return (hours * 60) + minutes;
+  return (hours * MINUTES_PER_HOUR) + minutes;
 }
 
 export function timeFromMinutes(totalMinutes) {
-  const hours = Math.floor(totalMinutes / 60);
-  const minutes = totalMinutes % 60;
+  const hours = Math.floor(totalMinutes / MINUTES_PER_HOUR);
+  const minutes = totalMinutes % MINUTES_PER_HOUR;
   return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
 }
 
@@ -62,7 +71,7 @@ export function createTimeSlots(config) {
   const step = config.slotLength + config.breakLength;
   const slots = [];
 
-  if (!dates.length || !first || Number.isNaN(last) || step <= 0) return slots;
+  if (!dates.length || !first || Number.isNaN(last) || step <= BREAK_LENGTH_MIN) return slots;
 
   for (const date of dates) {
     for (let start = first; start + config.slotLength <= last; start += step) {
@@ -89,7 +98,7 @@ export function generateSchedule(config) {
   for (const ageGroup of config.ageGroups) {
     const teams = ageGroup.teams.map((team) => team.trim()).filter(Boolean);
     const sports = ageGroup.sports.map((sport) => sport.trim()).filter(Boolean);
-    if (teams.length < 2) {
+    if (teams.length < MIN_TEAMS_PER_AGE_GROUP) {
       warnings.push(`Age group "${ageGroup.name}" needs at least two teams.`);
       continue;
     }
@@ -177,8 +186,10 @@ export function validateConfiguration(config) {
   if (minutesFromTime(config.startTime) >= minutesFromTime(config.endTime)) {
     errors.push('End time must be after start time.');
   }
-  if (config.slotLength < 5) errors.push('Slot length must be at least 5 minutes.');
-  if (config.slotLength > 120) errors.push('Slot length must be at most 120 minutes.');
+  if (config.slotLength < SLOT_LENGTH_MIN) errors.push(`Slot length must be at least ${SLOT_LENGTH_MIN} minutes.`);
+  if (config.slotLength > SLOT_LENGTH_MAX) errors.push(`Slot length must be at most ${SLOT_LENGTH_MAX} minutes.`);
+  if (config.breakLength < BREAK_LENGTH_MIN) errors.push(`Break length must be at least ${BREAK_LENGTH_MIN} minutes.`);
+  if (config.breakLength > BREAK_LENGTH_MAX) errors.push(`Break length must be at most ${BREAK_LENGTH_MAX} minutes.`);
 
   if (!config.buildings.length) errors.push('Add at least one building.');
 
@@ -197,7 +208,7 @@ export function validateConfiguration(config) {
   for (const ageGroup of config.ageGroups) {
     if (!ageGroup.name.trim()) errors.push('Every age group needs a name.');
     if (!ageGroup.sports.length) errors.push(`Age group "${ageGroup.name}" needs at least one sport.`);
-    if (ageGroup.teams.length < 2) errors.push(`Age group "${ageGroup.name}" needs at least two teams.`);
+    if (ageGroup.teams.length < MIN_TEAMS_PER_AGE_GROUP) errors.push(`Age group "${ageGroup.name}" needs at least two teams.`);
   }
 
   return [...new Set(errors)];
