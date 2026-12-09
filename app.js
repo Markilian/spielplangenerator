@@ -4,6 +4,19 @@ import {
   sortStandings,
   validateConfiguration
 } from './scheduler.js';
+import {
+  BREAK_LENGTH_DEFAULT,
+  BREAK_LENGTH_MAX,
+  BREAK_LENGTH_MIN,
+  DRAW_POINTS_DEFAULT,
+  END_TIME_DEFAULT,
+  LOSS_POINTS_DEFAULT,
+  SLOT_LENGTH_DEFAULT,
+  SLOT_LENGTH_MAX,
+  SLOT_LENGTH_MIN,
+  START_TIME_DEFAULT,
+  WIN_POINTS_DEFAULT
+} from './constants.js';
 
 const STORAGE_KEY = 'spielplangenerator-v1';
 let generatedSchedule = null;
@@ -276,13 +289,13 @@ function applyConfiguration(config) {
   document.querySelector('#tournamentName').value = config.tournamentName || '';
   document.querySelector('#startDate').value = config.startDate || '';
   document.querySelector('#endDate').value = config.endDate || '';
-  document.querySelector('#startTime').value = config.startTime || '09:00';
-  document.querySelector('#endTime').value = config.endTime || '18:00';
-  document.querySelector('#slotLength').value = config.slotLength || 60;
-  document.querySelector('#breakLength').value = config.breakLength || 10;
-  document.querySelector('#winPoints').value = config.winPoints ?? 2;
-  document.querySelector('#drawPoints').value = config.drawPoints ?? 1;
-  document.querySelector('#lossPoints').value = config.lossPoints ?? 0;
+  document.querySelector('#startTime').value = config.startTime || START_TIME_DEFAULT;
+  document.querySelector('#endTime').value = config.endTime || END_TIME_DEFAULT;
+  document.querySelector('#slotLength').value = config.slotLength ?? SLOT_LENGTH_DEFAULT;
+  document.querySelector('#breakLength').value = config.breakLength ?? BREAK_LENGTH_DEFAULT;
+  document.querySelector('#winPoints').value = config.winPoints ?? WIN_POINTS_DEFAULT;
+  document.querySelector('#drawPoints').value = config.drawPoints ?? DRAW_POINTS_DEFAULT;
+  document.querySelector('#lossPoints').value = config.lossPoints ?? LOSS_POINTS_DEFAULT;
 
   document.querySelector('#buildings').innerHTML = '';
   (config.buildings || []).forEach(addBuilding);
@@ -302,6 +315,26 @@ function setDefaultDates() {
 
 function initialize() {
   setDefaultDates();
+
+  const startTime = document.querySelector('#startTime');
+  const endTime = document.querySelector('#endTime');
+  const slotLength = document.querySelector('#slotLength');
+  const breakLength = document.querySelector('#breakLength');
+  const winPoints = document.querySelector('#winPoints');
+  const drawPoints = document.querySelector('#drawPoints');
+  const lossPoints = document.querySelector('#lossPoints');
+
+  startTime.value = START_TIME_DEFAULT;
+  endTime.value = END_TIME_DEFAULT;
+  slotLength.min = String(SLOT_LENGTH_MIN);
+  slotLength.max = String(SLOT_LENGTH_MAX);
+  slotLength.value = String(SLOT_LENGTH_DEFAULT);
+  breakLength.min = String(BREAK_LENGTH_MIN);
+  breakLength.max = String(BREAK_LENGTH_MAX);
+  breakLength.value = String(BREAK_LENGTH_DEFAULT);
+  winPoints.value = String(WIN_POINTS_DEFAULT);
+  drawPoints.value = String(DRAW_POINTS_DEFAULT);
+  lossPoints.value = String(LOSS_POINTS_DEFAULT);
 
   addBuilding({
     name: 'Sports Hall',
