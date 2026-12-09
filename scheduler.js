@@ -177,7 +177,8 @@ export function validateConfiguration(config) {
   if (minutesFromTime(config.startTime) >= minutesFromTime(config.endTime)) {
     errors.push('End time must be after start time.');
   }
-  if (config.slotLength < 10) errors.push('Slot length must be at least 10 minutes.');
+  if (config.slotLength < 5) errors.push('Slot length must be at least 5 minutes.');
+  if (config.slotLength > 120) errors.push('Slot length must be at most 120 minutes.');
 
   if (!config.buildings.length) errors.push('Add at least one building.');
 
